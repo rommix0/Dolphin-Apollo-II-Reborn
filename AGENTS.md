@@ -24,6 +24,10 @@ The Dolphin Apollo 2 (Mitsubishi M50734, a 740-family CPU, and a NEC uPD77C20 DS
   (spec `xtras/superpowers/specs/2026-10-16-orpheus-synth-analysis.md`; tools `xtras/orpheus/`). It is equal to the
   oracle sample for sample, including an x87 80-bit model where the DLL truncates. It is the default synth;
   `--synth holmes` gives M2's.
+- **Juno voice:** `--synth juno`, ported from Andre Louis's NVDA add-on (apolloJuno 1.2, `nvda/native`): a firmware
+  profile applied at the first input idle (`src/render/juno.c`: a private copy of the converted image with Juno rate
+  limits and pronunciation fixes, prosody parameters set in RAM) and an Orpheus mapping (`src/orpheus/juno_map.c`).
+  It matches that host's output within 1 after the host's output gain; the default voice and frames are unchanged.
 
 Still open (all optional): synth sound quality against the Juno reference (formant levels, treble, calibration
 refit), what the DSP does with b13 bits 6/4/3 and b14-b15, and test/oracle polish. Out of scope so far: serial
