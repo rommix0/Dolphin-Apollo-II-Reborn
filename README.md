@@ -21,7 +21,7 @@ Requires MSVC 2022 Build Tools. From Git Bash in the repo root:
 
 The ROM (`xtras/UK_V2.01_4.04_ROM.BIN`) is used only by the tests and the oracle tools, which find it there; `APOLLO2_ROM` can point them at another copy. Without it, the tests that need it print SKIP.
 
-`cmd //c ".\build.bat dist"` builds only the program and packs it into `dist\apollo2-COMMIT-win64.zip`, with no tests.
+`cmd //c ".\build.bat dist"` builds only the program and packs it into `dist\apollo2-TAG-win64.zip` (HEAD's tag, else its commit), with no tests; earlier zips in `dist` are kept.
 
 ## Usage
 
