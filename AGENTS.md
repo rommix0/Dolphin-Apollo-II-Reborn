@@ -28,6 +28,10 @@ The Dolphin Apollo 2 (Mitsubishi M50734, a 740-family CPU, and a NEC uPD77C20 DS
   profile applied at the first input idle (`src/render/juno.c`: a private copy of the converted image with Juno rate
   limits and pronunciation fixes, prosody parameters set in RAM) and an Orpheus mapping (`src/orpheus/juno_map.c`).
   It matches that host's output within 1 after the host's output gain; the default voice and frames are unchanged.
+- **Browser demo:** `src/web` builds the product as WebAssembly with clang's wasm32 target and a freestanding libc
+  (SjLj through wasm exception handling, `Math` imported from JS); `src/web/check.mjs` matches it to `apollo2.exe`
+  sample for sample. The page is `apollo2/` in rommix0.github.io
+  (spec `xtras/superpowers/specs/2026-12-06-web-wasm-design.md`).
 
 Still open (all optional): synth sound quality against the Juno reference (formant levels, treble, calibration
 refit), what the DSP does with b13 bits 6/4/3 and b14-b15, and test/oracle polish. Out of scope so far: serial
