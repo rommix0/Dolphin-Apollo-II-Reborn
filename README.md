@@ -40,6 +40,10 @@ The ROM (`xtras/UK_V2.01_4.04_ROM.BIN`) is used only by the tests and the oracle
 
 `--synth juno` is ported from Andre Louis's [Apollo II for NVDA](https://github.com/OnjLouis/apolloJuno) 1.2, which measured it against a working Juno: its rate-dependent intonation limits, prosody parameters and four pronunciation fixes (the digit 1, sample-, terminal- and says) in a private copy of the converted ROM data, and its absolute pitch fit, noise levels and pulse shape in the Orpheus mapping (`src/render/juno.c`, `src/orpheus/juno_map.c`). It is an approximation, not a recovered Juno ROM; the default voice and the frames are unchanged. Its samples match that add-on's host within 1 once the host's output gain is taken out; the host's peak-safe gain and bass/treble controls are not ported.
 
+## In the browser
+
+[rommix0.github.io/apollo2](https://rommix0.github.io/apollo2/) runs the same C as WebAssembly. `src/web/build.sh` (Git Bash, clang 19 with its wasm32 target, no Emscripten) builds `build/web/apollo2.wasm` with a small C library of its own in `src/web/libc`, and `node src/web/check.mjs` checks it against `build/apollo2.exe` sample for sample over the corpus.
+
 ## Layout
 
 | Path                      | Contents                                                                                                 |
