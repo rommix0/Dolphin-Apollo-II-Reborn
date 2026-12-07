@@ -17,6 +17,8 @@ typedef enum {
 typedef enum {
     RENDER_SYNTH_ORPHEUS,     /* src/orpheus: the Orpheus back end, through the orpheus_bal mapping (default) */
     RENDER_SYNTH_HOLMES,      /* src/synth: the Holmes-style synth of M2 */
+    RENDER_SYNTH_JUNO,        /* the Orpheus back end with the Juno calibration: render/juno.h's firmware profile and
+                                 orpheus/juno_map.h's mapping */
 } render_synth;
 
 typedef struct {

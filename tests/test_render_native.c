@@ -191,6 +191,26 @@ static void orpheus_synth(void)
     frame_list_free(&fl);
 }
 
+/* --synth juno: the Juno profile's text speaks the same on the used engine as on a fresh one, at the length the
+   apolloJuno 1.2 host gives (whose samples it matches within 1 after that host's output gain), and not as the default
+   voice does. The default renders after it in the sequence show the profile does not stay on the engine. */
+static void juno_same(void)
+{
+    static const char text[] = "@W5 @F5 The sample terminal says 1 thing!";   /* the settings it was compared at */
+    render_options opt;
+    render_default_options(&opt);
+    render_result def, juno;
+    CHECK_EQ(render_text_native(&g_e, text, &opt, &def), ENGINE_IDLE);
+    opt.synth_kind = RENDER_SYNTH_JUNO;
+    size_t count = 0;
+    CHECK_EQ(render_same("juno", text, &opt, &count), ENGINE_IDLE);
+    CHECK_EQ(count, 14300);
+    CHECK_EQ(render_text_native(&g_e, text, &opt, &juno), ENGINE_IDLE);
+    CHECK(juno.count != def.count || memcmp(juno.samples, def.samples, def.count * sizeof def.samples[0]) != 0);
+    render_result_free(&def);
+    render_result_free(&juno);
+}
+
 void suite_render_native(void)
 {
     orpheus_synth();
@@ -199,6 +219,7 @@ void suite_render_native(void)
     corpus_same("prose", 'a', RENDER_STREAM_RAW);
     nul_bug_same();
     overflow_same();
+    juno_same();
     corpus_same("hello", 'a', RENDER_STREAM_PRODUCED);
     corpus_same("numbers", 'b', RENDER_STREAM_PRODUCED);
     corpus_same("prose", 'a', RENDER_STREAM_RAW);

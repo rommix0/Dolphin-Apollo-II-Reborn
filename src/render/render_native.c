@@ -3,7 +3,9 @@
 #include <string.h>
 #include "render/render_native.h"
 #include "engine/native_engine.h"
+#include "orpheus/juno_map.h"
 #include "orpheus/orp_map.h"
+#include "render/juno.h"
 #include "orpheus/orp_synth.h"
 
 _Static_assert(ORP_FRAME_SAMPLES == SYNTH_FRAME_SAMPLES, "both synths make 10 ms frames at 10 kHz");
@@ -57,6 +59,15 @@ void render_synthesize(const frame_list *fl, const render_options *opt, render_r
             orp_frame(&os, p, i == 0, out->samples + i * SYNTH_FRAME_SAMPLES);
         }
         out->clipped = orp_clipped(&os);
+    } else if (opt->synth_kind == RENDER_SYNTH_JUNO) {
+        static orp_synth os;
+        juno_init(&os);
+        for (size_t i = 0; i < fl->count; i++) {
+            int16_t p[ORP_PARAMS];
+            juno_map_frame(fl->frames[i], p);
+            orp_frame(&os, p, i == 0, out->samples + i * SYNTH_FRAME_SAMPLES);
+        }
+        out->clipped = orp_clipped(&os);
     } else {
         synth s;
         synth_options so = opt->synth;
@@ -75,7 +86,10 @@ engine_status render_text_native(native_engine *e, const char *text, const rende
     char *input = render_input(text, opt);
     frame_list produced = { 0 }, raw = { 0 };
     bool want_raw = opt->stream == RENDER_STREAM_RAW;
-    engine_status st = native_engine_speak(e, NULL, input, false, &produced, want_raw ? &raw : NULL);
+    engine_input in = { (const uint8_t *)input, strlen(input), true };
+    native_watch juno = { .on_idle = juno_on_idle };
+    engine_status st = native_engine_run_input(e, NULL, &in, false, &produced, want_raw ? &raw : NULL,
+                                               opt->synth_kind == RENDER_SYNTH_JUNO ? &juno : NULL);
     memset(out, 0, sizeof *out);
     if (st == ENGINE_IDLE)
         render_synthesize(want_raw ? &raw : &produced, opt, out);

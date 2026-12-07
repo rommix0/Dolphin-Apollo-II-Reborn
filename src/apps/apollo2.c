@@ -1,5 +1,6 @@
 /* apollo2: text -> speech through the Apollo 2 firmware, run as native C on a model of the board (no ROM, no emulated
-   CPU), and the Orpheus synthesizer back end (or with --synth holmes the Holmes-style one) at 10 kHz (spec R1, R2). */
+   CPU), and the Orpheus synthesizer back end (with --synth holmes the Holmes-style one, with --synth juno Orpheus
+   calibrated against a Dolphin Juno) at 10 kHz (spec R1, R2). */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -101,8 +102,11 @@ int main(int argc, char **argv)
         } else if (!strcmp(a, "--voice") && val && (!strcmp(val, "a") || !strcmp(val, "b"))) {
             opt.voice = val[0];
             i++;
-        } else if (!strcmp(a, "--synth") && val && (!strcmp(val, "holmes") || !strcmp(val, "orpheus"))) {
-            opt.synth_kind = !strcmp(val, "orpheus") ? RENDER_SYNTH_ORPHEUS : RENDER_SYNTH_HOLMES;
+        } else if (!strcmp(a, "--synth") && val &&
+                   (!strcmp(val, "holmes") || !strcmp(val, "orpheus") || !strcmp(val, "juno"))) {
+            opt.synth_kind = !strcmp(val, "orpheus") ? RENDER_SYNTH_ORPHEUS
+                             : !strcmp(val, "juno")  ? RENDER_SYNTH_JUNO
+                                                     : RENDER_SYNTH_HOLMES;
             i++;
         } else if (!strcmp(a, "--hyp") && val) {
             if (!parse_hyp(val, &opt.synth))
