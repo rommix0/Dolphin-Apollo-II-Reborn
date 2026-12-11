@@ -2,6 +2,8 @@
 
 # Dolphin Apollo II Reborn
 
+[Try it out in the browser](https://rommix0.github.io/apollo2/)
+
 A decompilation of the Dolphin Apollo 2 speech synthesizer. The original firmware is ported to C, and its DSP frames match the ROM byte for byte; the synthesizer of Dolphin's Orpheus, ported from its DLL, turns them into 10 kHz audio (`--synth holmes` gives the Holmes-style synthesizer written from scratch, and `--synth juno` a voice calibrated against a Dolphin Juno).
 
 The DSP program has been rewritten from scratch as the original NEC ROM has been lost to time.
